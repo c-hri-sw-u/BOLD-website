@@ -126,7 +126,7 @@ footer span:first-child { font: 900 18px var(--round); color: var(--ink); }
 .ctx li::before { content: ""; position: absolute; left: 0; top: .42em; width: 11px; height: 11px; border-radius: 50%; }
 .ctx li[data-c="blue"]::before { background: var(--blue); } .ctx li[data-c="yellow"]::before { background: var(--yellow); }
 .ctx li[data-c="teal"]::before { background: var(--teal); } .ctx li[data-c="pink"]::before { background: var(--pink); }
-.link { position: relative; text-align: center; padding: 0 10px 64px; font: 800 16px var(--round); }
+.link { position: relative; text-align: center; padding: 0 10px 118px; font: 800 16px var(--round); }
 .link small { display: block; font: 400 12px var(--sans); color: var(--soft); margin-top: 4px; }
 .window { border-radius: 26px; border: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent); background: var(--page); overflow: hidden; }
 .bar { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
