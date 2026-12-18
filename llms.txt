@@ -24,6 +24,6 @@ No account and no sign-in. No analytics, tracking or ads. Routes, photos, drawin
 
 ## Pages
 
-- [Home](https://gochris.work/BOLD-website/): the app, section by section, with screenshots
-- [Privacy Policy](https://gochris.work/BOLD-website/privacy.html) (draft)
-- [Terms of Use](https://gochris.work/BOLD-website/terms.html) (draft)
+- [Home](https://bold.gochris.work/): the app, section by section, with screenshots
+- [Privacy Policy](https://bold.gochris.work/privacy.html) (draft)
+- [Terms of Use](https://bold.gochris.work/terms.html) (draft)
