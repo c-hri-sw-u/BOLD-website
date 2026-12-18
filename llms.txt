@@ -1,0 +1,29 @@
+# BOLD
+
+> BOLD is an iPhone app for boulderers. Take one photo of a boulder problem at the wall: BOLD finds the holds, rebuilds the route in 3D, lets you draw the beta on it, and keeps every send. It is coming to iPhone and is not on the App Store yet.
+
+## What it does
+
+- Your own wall of every route: a library of the problems you have climbed, kept after the gym resets them.
+- One photo to a 3D route: tap one hold and BOLD finds the others in its colour on the phone. Fix the outlines with a finger (paint, cut, erase, move points), set the top, floor, height and wall angle, and the route is built in 3D.
+- Draw the beta on the wall: draw moves and notes on the 3D wall; they stay in place as you turn it.
+- Sends and sessions: log attempts and sends, and share a SENT! card.
+- Your year: routes by month and by grade, your hardest send, the grades in your own colours (V or Font).
+- iPhone Duo: the app is already made for iPhone Duo, with the month and the wall side by side when it is open.
+- Ask your own AI (planned): connect BOLD once to the assistant you already use, read only, and ask it about your climbing.
+
+## Who it is for
+
+- Collectors who want to keep every problem before it is reset.
+- Grade chasers who want to see each send as a step to the next grade.
+- People learning route setting, who study how a good problem is built, hold by hold.
+
+## Privacy
+
+No account and no sign-in. No analytics, tracking or ads. Routes, photos, drawings and notes stay on the phone; they leave it only when the person shares or exports them.
+
+## Pages
+
+- [Home](https://gochris.work/BOLD-website/): the app, section by section, with screenshots
+- [Privacy Policy](https://gochris.work/BOLD-website/privacy.html) (draft)
+- [Terms of Use](https://gochris.work/BOLD-website/terms.html) (draft)
