@@ -96,6 +96,19 @@ section { position: relative; padding: clamp(64px, 10vw, 140px) clamp(20px, 5vw,
 
 footer { display: flex; justify-content: space-between; padding: 30px clamp(20px, 5vw, 64px) 40px; color: var(--soft); font-size: 14px; }
 footer span:first-child { font: 900 18px var(--round); color: var(--ink); }
+.foot-links { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.foot-links a:hover { color: var(--ink); }
+
+/* privacy and terms pages */
+.doc { max-width: 720px; margin: 0 auto; padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 64px) 80px; }
+.doc .title { font-size: clamp(40px, 6vw, 64px); }
+.doc .updated { color: var(--soft); font-size: 15px; margin: 8px 0 40px; }
+.doc .draft { display: inline-block; font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 99px; background: var(--yellow); color: #17181c; margin-bottom: 24px; }
+.doc h2 { font: 800 24px var(--round); margin: 44px 0 12px; }
+.doc p, .doc li { color: var(--soft); margin-bottom: 12px; }
+.doc b { color: var(--ink); font-weight: 600; }
+.doc ul { padding-left: 22px; margin-bottom: 12px; }
+.doc .todo { background: var(--tile); color: var(--ink); padding: 1px 6px; border-radius: 6px; }
 
 /* one photo, and its footnote */
 .star { font: 900 .8em var(--round); color: var(--coral); vertical-align: super; margin-left: 2px; }
