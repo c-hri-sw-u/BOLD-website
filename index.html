@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOLD: every boulder problem you climb, kept in 3D</title>
+<meta name="description" content="Take a photo of a boulder problem. BOLD rebuilds it in 3D, lets you draw the beta on the wall, and keeps every send.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+</svg>
+
+<header class="top">
+  <a class="mark" href="#">BOLD</a>
+  <nav><a href="#wall">Your wall</a><a href="#sent">Sends</a><a href="#beta">Beta</a><a href="#how">How it works</a><a href="#year">Your year</a></nav>
+</header>
+
+<main>
+  <!-- 1. what it is: your routes, kept -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1 class="big" data-offset="coral">BOLD</h1>
+      <p class="lead">Every boulder problem you climb,<br><span class="hl" data-c="lime">kept in 3D.</span></p>
+      <p class="sub">Take one photo at the wall. BOLD rebuilds the route, so you can turn it round, draw the beta on it, and see your climbing add up.</p>
+      <span class="cta">Coming to iPhone</span>
+    </div>
+    <div class="hero-art">
+      <div class="rock"><img class="stones" src="img/stones.png" alt=""><div class="app-icon" role="img" aria-label="The BOLD app icon: a climber cheering on a lime tile"><img class="tile" src="img/icon/tile.png" alt=""><div class="figure"><img class="rays" src="img/icon/rays.svg" alt=""><img class="climber" src="img/icon/climber.svg" alt=""></div></div></div>
+    </div>
+  </section>
+
+  <!-- 2. the collection: every route on one wall -->
+  <section id="wall" class="wall">
+    <div class="wall-copy">
+      <div>
+        <h2 class="title">Your own wall of <span class="hl" data-c="yellow">every route</span></h2>
+        <p>Each photo becomes a route in your collection, with its grade, gym, goes and the day it went. Sort it, filter it by colour or grade, and watch the wall fill up.</p>
+      </div>
+      <ul class="who">
+        <li><b data-c="lime">Collectors</b>Catch every problem before the gym resets it.</li>
+        <li><b data-c="coral">Grade chasers</b>Every send is a step to the next grade. Level up.</li>
+        <li><b data-c="blue">Setters in training</b>Study how a good problem is built, hold by hold.</li>
+      </ul>
+    </div>
+    <div class="devices">
+      <figure class="phone" data-shot="home"></figure>
+      <div class="duo-wrap">
+        <figure class="duo" data-c="pink" data-shot="duo"></figure>
+        <p class="duo-note">Already made for <b>iPhone Duo</b>.</p>
+      </div>
+    </div>
+    <div class="board">
+        <figure class="card" style="--r:-2deg"><img src="img/wall/r1.jpg" alt=""><figcaption><b>V3</b><i class="sent"></i><span>Dec 15</span></figcaption></figure>
+        <figure class="card" style="--r:2deg"><img src="img/wall/r2.jpg" alt=""><figcaption><b>V4</b><i class="sent"></i><span>Dec 8</span></figcaption></figure>
+        <figure class="card" style="--r:2deg"><img src="img/wall/r3.jpg" alt=""><figcaption><b>V2</b><i class="sent"></i><span>Nov 19</span></figcaption></figure>
+        <figure class="card" style="--r:-2deg"><img src="img/wall/r4.jpg" alt=""><figcaption><b>V1</b><i class="sent"></i><span>Dec 3</span></figcaption></figure>
+        <figure class="card" style="--r:-1.5deg"><img src="img/wall/r5.jpg" alt=""><figcaption><b>V2</b><i class="sent"></i><span>Nov 26</span></figcaption></figure>
+        <figure class="card" style="--r:2deg"><img src="img/wall/r6.jpg" alt=""><figcaption><b>V4</b><i class="sent"></i><span>Nov 26</span></figcaption></figure>
+        <figure class="card" style="--r:1deg"><img src="img/wall/r7.jpg" alt=""><figcaption><b>V3</b><i class="sent"></i><span>Nov 24</span></figcaption></figure>
+        <figure class="card" style="--r:3deg"><img src="img/wall/r8.jpg" alt=""><figcaption><b>V0</b><i class="sent"></i><span>Dec 1</span></figcaption></figure>
+        <figure class="card" style="--r:2deg"><img src="img/wall/r9.jpg" alt=""><figcaption><b>V3</b><i class="sent"></i><span>Dec 8</span></figcaption></figure>
+        <figure class="card" style="--r:-3deg"><img src="img/wall/r10.jpg" alt=""><figcaption><b>V1</b><i class="sent"></i><span>Dec 1</span></figcaption></figure>
+        <figure class="card" style="--r:2deg"><img src="img/wall/r11.jpg" alt=""><figcaption><b>V0</b><i class="sent"></i><span>Dec 8</span></figcaption></figure>
+        <figure class="card more"><b>+77</b><span>more routes</span></figure>
+    </div>
+  </section>
+
+  <!-- 3. the moment you top out -->
+  <section id="sent" class="pair">
+    <div class="copy">
+      <h2 class="big small" data-offset="lime">SENT!</h2>
+      <h2 class="title">Top out, <span class="hl" data-c="pink">and keep it</span></h2>
+      <p>Mark a route as sent and it gets its own picture, drawn from the real outlines of its holds. Save it, or share the card.</p>
+    </div>
+    <div class="phones">
+      <figure class="phone tilt-l" data-c="coral" data-shot="sent"></figure>
+      <figure class="phone tilt" data-c="teal" data-shot="share"></figure>
+    </div>
+  </section>
+
+  <!-- 3. the route as a thing you can turn and draw on -->
+  <section id="beta" class="pair flip">
+    <div class="phones">
+      <figure class="phone tilt-l" data-c="blue" data-shot="draw"></figure>
+      <figure class="phone tilt" data-c="yellow" data-shot="turned"></figure>
+    </div>
+    <div class="copy">
+      <h2 class="title">Draw the beta <span class="hl" data-c="blue">on the wall</span></h2>
+      <p>Arrows hold on to two holds and arch off the wall like the move. Notes pin to a point. Strokes sit on the real surface, so they stay put when you turn the view.</p>
+      <ul class="poses">
+        <li><img src="img/climber-flag.svg" alt=""><span data-c="blue">Flag</span></li>
+        <li><img src="img/climber-roof.svg" alt=""><span data-c="yellow">Heel hook</span></li>
+        <li><img src="img/climber-lunge.svg" alt=""><span data-c="teal">Long reach</span></li>
+        <li><img src="img/climber-mantle.svg" alt=""><span data-c="pink">Mantle</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. how a photo becomes a route -->
+  <section id="how" class="how">
+    <h2 class="title"><span class="hl" data-c="lime">One photo</span><a class="star" href="#photos" aria-label="About the number of photos">*</a> to a 3D route</h2>
+    <ol class="steps">
+      <li>
+        <span class="num" data-c="yellow">1</span>
+        <figure class="phone" data-c="yellow" data-shot="camera"></figure>
+        <h3>Snap the wall</h3>
+        <p>One photo from the mat. Three checks say when the whole route is in, straight and bright enough.</p>
+      </li>
+      <li>
+        <span class="num" data-c="pink">2</span>
+        <figure class="phone" data-c="pink" data-shot="pick"></figure>
+        <h3>Fix it with a finger</h3>
+        <p>BOLD finds the holds of the route's colour. Paint pieces together, or cut one out with a loop.</p>
+      </li>
+      <li>
+        <span class="num" data-c="teal">3</span>
+        <figure class="phone" data-c="teal" data-shot="route3d"></figure>
+        <h3>Turn it round</h3>
+        <p>The route comes back as a 3D wall at its true angle, with the start and top taped.</p>
+      </li>
+    </ol>
+    <p class="note" id="photos"><span>*</span> One photo is the best case. When an angle cannot be worked out from it, BOLD asks for one more from the side, and uses both.</p>
+
+    <div class="tech">
+      <h3 class="tech-title">Under the hood: <span class="hl" data-c="teal">an agent, not a filter</span></h3>
+      <p class="tech-lead">The phone makes a rough route at once, offline. Then an agent rebuilds it properly, hold by hold, the way a route setter would look at it.</p>
+      <ol class="tech-steps">
+        <li><b data-c="blue">Finds the wall</b>The grid of bolt holes gives the camera and the wall's angle.</li>
+        <li><b data-c="yellow">Redraws each hold</b>A segmentation model traces the outlines, starting from your picks.</li>
+        <li><b data-c="pink">Chooses a shape</b>From outline, shading, shadow and chalk it picks a shape, a turn and a size, then checks the result against the photo.</li>
+        <li><b data-c="coral">Asks when unsure</b>Holds it is not sure of are marked, and it asks you for a photo or a quick check.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. what it adds up to -->
+  <section id="year" class="pair">
+    <div class="copy">
+      <h2 class="title">Your year, <span class="hl" data-c="yellow">as a mountain range</span></h2>
+      <p>Each month is a peak. A shoe marks every day you climbed. Your hardest send stands on top, and the grades show where you really climb.</p>
+    </div>
+    <div class="phones">
+      <figure class="phone tilt-l" data-c="lime" data-shot="stats"></figure>
+      <figure class="phone tilt" data-c="coral" data-shot="hardest"></figure>
+    </div>
+  </section>
+
+  <!-- 6. your climbing as context for the assistant you already use -->
+  <section id="agents" class="agents">
+    <div class="agents-head">
+      <span class="tag">Planned</span>
+      <h2 class="title">Ask <span class="hl" data-c="pink">your own AI</span> about your climbing</h2>
+      <p>BOLD keeps the context: every route in 3D, its holds, grades, sessions and notes. Connect it once to the assistant you already use, and ask there. Your climbing stays in BOLD; the thinking happens in the app you choose.</p>
+    </div>
+
+    <div class="flow">
+      <div class="node">
+        <img class="node-icon" src="img/bold-icon.svg" alt="BOLD">
+        <b>Your climbing, in BOLD</b>
+        <ul class="ctx">
+          <li data-c="blue">86 routes in 3D</li>
+          <li data-c="yellow">Holds, grades, wall angles</li>
+          <li data-c="teal">Sessions and sends</li>
+          <li data-c="pink">Your notes on the wall</li>
+        </ul>
+      </div>
+
+      <div class="link"><span>Connect once</span><small>over MCP, read only</small></div>
+
+      <div class="window">
+        <div class="bar">
+          <span class="app lead-app" data-app="claude"></span>
+          <b>Claude</b>
+          <span class="also">or
+            <span class="stack"><span class="app" data-app="chatgpt" title="ChatGPT"></span><span class="app" data-app="gemini" title="Gemini"></span><span class="app any" title="Any app that speaks MCP">+</span></span>
+          </span>
+        </div>
+        <div class="chat">
+          <p class="me">Why do I keep failing on slopers?</p>
+          <span class="used"><img src="img/bold-icon.svg" alt="">Looked at 14 routes in BOLD</span>
+          <p class="ai">Of your last 14 routes with slopers you sent 4, and 3 of those were on the slab. On the 25° wall you fall at the first sloper after a heel hook. Try keeping your hips in on <em>Yellow V4</em>.</p>
+          <p class="me">Plan Thursday for me.</p>
+          <span class="used"><img src="img/bold-icon.svg" alt="">Read 2 notes in BOLD</span>
+          <p class="ai">Warm up on two V2s you flashed, then three tries each on the two V4s you have not sent. Your notes on them are below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <img class="stones" src="img/home3.png" alt="">
+    <h2 class="big" data-offset="coral">Climb.<br>Keep it.</h2>
+    <span class="cta">Coming to iPhone</span>
+  </section>
+</main>
+
+<footer><span>BOLD</span><span>Made for bouldering, on iPhone</span></footer>
+<script>
+// Screens: dark ones on the light page and light ones on the dark page, so they stand out
+const ALT = { home: 'Home: routes this month over grey holds with marker lines', sent: 'Seventeen sent in December, the route outlined in marker on the photo', share: 'A SENT! card to share', draw: 'Drawing on the 3D wall', turned: 'The wall turned, with notes still in place', camera: 'The camera, with the route outlined and three checks passed', pick: 'The holds of the green route picked on the photo', sessions: 'Three sessions on one route, the last one sent', route3d: 'The route rebuilt in 3D', stats: 'Routes this year, month by month', hardest: 'Hardest send so far and routes by grade', duo: 'Home on iPhone Duo, open: the month on the left, the routes on the right' };
+// ?wall=cards shows the card wall in place of the phone and Duo
+if (/wall=cards/.test(location.search)) document.documentElement.classList.add('cards');
+document.querySelectorAll('[data-shot]').forEach((f) => { const k = f.dataset.shot;
+  f.innerHTML = `<picture><source media="(prefers-color-scheme: light)" srcset="img/shots/${k}-dark.jpg"><img src="img/shots/${k}-light.jpg" alt="${ALT[k]}"></picture>`; });
+</script>
+<script src="strokes.js"></script>
+</body>
+</html>
