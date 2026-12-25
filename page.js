@@ -49,10 +49,10 @@
     });
   }
   const total = () => { let n = 0; for (let b = 1; b < 14; b++) n += (byDate.get(key(new Date(2026, 11, 25 - b)))?.go.length || 0); return n + mine.length; };
-  const count = () => { const n = total(); number.setAttribute('aria-label', n); draw(number, (w, W, H) => { const m = document.createElement('canvas').getContext('2d'), long = (h) => new Crayon.Wax(m, 1).word(String(n), 0, 0, h, '#000'), full = H - 6, h = full * Math.min(1, (W - 20) / long(full)), wide = long(h); w.word(String(n), innerWidth < 760 ? 2 : W - wide - 9, 3, h, ink); }, { gaps: innerWidth < 760 ? 1 : 1.6 }); };
+  const count = () => { const n = total(); number.setAttribute('aria-label', n); draw(number, (w, W, H) => { const m = document.createElement('canvas').getContext('2d'), long = (h) => new Crayon.Wax(m, 1).word(String(n), 0, 0, h, '#000'), full = H - 6, h = full * Math.min(1, (W - 20) / long(full)), wide = long(h); w.word(String(n), innerWidth < 760 ? 2 : W - wide - 9, H - h - 3, h, ink); }, { gaps: innerWidth < 760 ? 1 : 1.6 }); };
   const run = () => { if (painting) return; painting = true; const go = (t) => { hero(t); if (t - begun < 1900 || t - cheer < 1000 || mine.some((m) => t - m.at < 800)) requestAnimationFrame(go); else { painting = false; hero(t); } }; requestAnimationFrame(go); };
   const marks = () => { $$('#grades button').forEach((b, v) => b.classList.toggle('on', mine.some((m) => m.v === v))); $('#undo').hidden = !mine.length; };
-  $('#grades').innerHTML = GRADES.map((_, v) => `<button type="button" aria-label="Add a V${v}">V${v}</button>`).join('');
+  $('#grades').innerHTML = GRADES.map((_, v) => `<button type="button" aria-label="Add a V${v}">V${v}<canvas></canvas></button>`).join('');
   $$('#grades button').forEach((b, v) => b.addEventListener('click', () => { mine.push({ v, how: 's', at: performance.now() }); cheer = performance.now() + 350; marks(); count(); run(); }));
   $('#undo').addEventListener('click', () => { mine.pop(); marks(); count(); run(); });
 
@@ -115,7 +115,9 @@
   function shelf() {
     const n = innerWidth < 760 ? 2 : innerWidth < 1100 ? 3 : 4; if (n === columns) return; columns = n;
     const cols = Array.from({ length: n }, () => []), tall = Array(n).fill(0), high = (t) => t.wall ? 0.8 * 1.0 / DATA.routes[t.wall].ratio * Math.min(0.82, DATA.routes[t.wall].ratio) + 0.35 : { 'bag.webp': 1.07, 'draw.webp': 0.26, 'rope.webp': 0.45, 'rack.webp': 0.71 }[t.file] || 0.75;
-    THINGS.forEach((t, i) => { const c = tall.indexOf(Math.min(...tall)); cols[c].push(tile(t, i)); tall[c] += high(t) + 0.4; });
+    // Four columns are laid by hand, so that they end at about the same height
+    if (n === 4) [[0, 8, 4, 6], [1, 7, 12], [2, 13, 9, 11], [3, 5, 10]].forEach((c, i) => c.forEach((t) => cols[i].push(tile(THINGS[t], t))));
+    else THINGS.forEach((t, i) => { const c = tall.indexOf(Math.min(...tall)); cols[c].push(tile(t, i)); tall[c] += high(t) + 0.4; });
     $('#shelf').innerHTML = cols.map((c) => `<div>${c.join('')}</div>`).join(''); signs(); walls();
   }
   const signs = () => {
@@ -172,7 +174,7 @@
   const checkin = (k = 1) => {
     const el = $('#checkin'), small = innerWidth < 760, words = [];
     draw(el, (w, W, H) => {
-      const step = W / 7, tall = Math.min(step * 0.31, 42), row = H - (small ? 62 : 84), fat = small ? 5 : 8.5, r = Math.min(step * 0.47, 58), up = Math.min(18, step * 0.2), m = document.createElement('canvas').getContext('2d');
+      const step = W / 7, tall = Math.min(step * 0.31, 42), row = H - (small ? 62 : 108), fat = small ? 5 : 8.5, r = Math.min(step * 0.47, 58), up = Math.min(18, step * 0.2), m = document.createElement('canvas').getContext('2d');
       WEEK.forEach((d, i) => {
         const x = step * (i + 0.5), go = byDate.get(`2026-12-${d}`)?.go, long = new Crayon.Wax(m, 1).word(String(d), 0, 0, tall, '#000');
         w.word(String(d), x - long / 2, row - tall / 2, tall, i === TODAY || go ? ink : faint);
@@ -180,13 +182,14 @@
         if (go && i !== TODAY) go.map((g) => g.v).sort().forEach((v, j) => { const y = row - r - (small ? 6 : 10) - j * Math.max(up, 10), a = step * 0.28; w.line([[x - a, y + w.next(1.5)], [x, y + w.next(1.5)], [x + a, y + w.next(1.5)]], GRADES[v], Math.min(8.5, Math.max(up, 10) * 0.5)); });
       });
       const X = step * (TODAY + 0.5), ring = Array.from({ length: 11 }, (_, i) => { const t = -Math.PI * 0.62 + i / 10 * Math.PI * 2.16, q = r * (1 + i * 0.012); return [X + Math.cos(t) * q * 1.04, row + Math.sin(t) * q]; });
-      const start = small ? [[step * 1.1, 0], [step * 1.5, H * 0.09], [step * 3.1, H * 0.06], [step * 4, H * 0.2], [step * 3.9, H * 0.42]] : [[0, H * 0.19], [W * 0.1, H * 0.1], [W * 0.24, H * 0.09], [W * 0.38, H * 0.16], [W * 0.5, H * 0.1], [W * 0.585, H * 0.24], [W * 0.578, H * 0.46]];
+      const start = small ? [[step * 1.1, 0], [step * 1.5, H * 0.09], [step * 3.1, H * 0.06], [step * 4, H * 0.2], [step * 3.9, H * 0.42]] : [[W * 0.8, 0], [W * 0.815, H * 0.1], [W * 0.76, H * 0.18], [W * 0.66, H * 0.16], [W * 0.59, H * 0.24], [W * 0.585, H * 0.38]];
       w.stroke(smooth([...start, ...ring], 16), ink, fat, out(k));
-      words.push([small ? '2 h' : 'Checked in, 2 h', X, row - r - (small ? 14 : 24), k > 0.85 ? ink : '#0000', small ? 'left' : 'left']);
+      words.push([small ? '2 h' : 'Checked in, 2 h', small ? X : X + r * 0.85, row - r * (small ? 1 : 0.86) - (small ? 14 : 0), k > 0.85 ? ink : '#0000', small ? 'left' : 'left']);
     }, { seed: 9, gaps: small ? 1 : 1.35 });
     const c = el.getContext('2d'), z = el.width / el.clientWidth, W = el.clientWidth; c.setTransform(z, 0, 0, z, 0, 0); c.font = `600 ${small ? 13 : 16}px Instrument, sans-serif`; c.textBaseline = 'middle';
     words.forEach(([t, x, y, colour, side]) => { c.fillStyle = colour || soft; c.textAlign = side || 'center'; c.fillText(t, side ? x + (small ? 2 : 8) : x, y); });
   };
+  const dabs = () => $$('#grades canvas').forEach((c, v) => draw(c, (w, W, H) => w.line([[4, H / 2 + 0.8], [W / 2, H / 2], [W - 4, H / 2 - 0.8]], GRADES[v], 4.6), { seed: v + 2, gaps: 0.7 }));
   const cords = () => $$('.cord').forEach((c, i) => draw(c, (w, W, H) => w.line([[5, H * 0.55], [W * 0.28, H * 0.2], [W * 0.62, H * 0.82], [W - 5, H * 0.42]], ink, 4.6), { seed: i + 4 }));
 
   // Asking one's own AI: what it reads in BOLD, what it says, and what to do. Numbers are counted from data.js.
@@ -234,7 +237,7 @@
   const word = () => draw($('#word'), (w, W, H) => { const m = document.createElement('canvas').getContext('2d'), wide = new Crayon.Wax(m, 1).word('BOLD', 0, 0, 100, '#000'), h = Math.min(H - 10, (W - 12) / wide * 100); w.word('BOLD', (W - wide * h / 100) / 2, 5, h, ink); }, { gaps: 2.2 });
   const meadow = (k = 1) => draw($('#meadow'), (w, W, H) => { const z = 1.45, n = Math.floor(W / 48), step = W / n; for (let i = 0; i < n; i++) { const g = out(k * 1.8 - Math.abs(i - (n - 1) / 2) / n); if (g <= 0) continue; w.next = Crayon.shake(i + 11); w.c.save(); w.c.translate(step * (i + 0.5), H - 5); w.c.scale(z * (0.5 + g / 2), z * g); w.plant(0, 0, [52, 74, 40, 62, 66, 46, 80, 58][i % 8], i * 5 + Math.floor(i / 6), plant); w.c.restore(); } }, { gaps: 1.3 });
 
-  const all = () => { colours(); count(); hero(performance.now()); year(); calendar(); spread(); rope(); shelf(); signs(); walls(); checkin(); cords(); word(); meadow(); };
+  const all = () => { colours(); count(); hero(performance.now()); year(); calendar(); spread(); rope(); shelf(); signs(); walls(); checkin(); cords(); dabs(); word(); meadow(); };
   marks(); tell(); tellDay();
   Promise.all([ready, document.fonts.load('600 16px Instrument'), document.fonts.load('20px Dela')]).then(() => { all(); begun = performance.now() + 150; run(); play($('#year'), 1500, year); play($('#spread'), 1100, spread); play($('#rope'), 2600, rope); play($('#checkin'), 1900, checkin); play($('#meadow'), 1300, meadow); });
   let wait, wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(all, 120); });

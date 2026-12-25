@@ -3,7 +3,7 @@
 @font-face { font-family: Instrument; font-weight: 500; src: url(fonts/InstrumentSans-Medium.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Instrument; font-weight: 600; src: url(fonts/InstrumentSans-SemiBold.woff2) format('woff2'); font-display: swap; }
 /* The app's own colours: neutral greys, black at night. Colour only carries a grade, or a thing's own. */
-:root { color-scheme: light dark; --page: light-dark(#fff, #000); --ink: light-dark(#17181c, #f3f3f1); --soft: light-dark(#626262, #adadad); --tile: light-dark(#f1f1f1, #242424); --plant: light-dark(#d2d2d2, #4d4d4d); --faint: light-dark(#cfcfcf, #696969); --gut: clamp(20px, 5vw, 72px); --big: Dela, "Arial Black", sans-serif; }
+:root { color-scheme: light dark; --page: light-dark(#fff, #000); --ink: light-dark(#17181c, #f3f3f1); --soft: light-dark(#626262, #adadad); --tile: light-dark(#f1f1f1, #242424); --plant: light-dark(#d2d2d2, #4d4d4d); --faint: light-dark(#cfcfcf, #696969); --gut: max(clamp(20px, 5vw, 72px), calc((100vw - 1440px) / 2)); --big: Dela, "Arial Black", sans-serif; }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; margin: 0; }
@@ -48,7 +48,7 @@ section { padding: clamp(56px, 6.8vw, 100px) var(--gut); }
 header .soon { font-size: 15px; margin-left: clamp(24px, 4vw, 60px); white-space: nowrap; }
 
 /* first screen */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding: 104px 0 0; min-height: min(100svh, 980px); grid-template-rows: auto 1fr auto; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; padding: 108px 0 32px; min-height: min(100svh, 980px); grid-template-rows: auto 1fr auto; }
 .hero .say { padding-left: var(--gut); position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(18px, 2vw, 30px); align-content: start; }
 .hero .icon { --side: clamp(84px, 11.6vw, 170px); margin-top: .5vw; }
 .hero .say p { grid-column: 2; }
@@ -56,12 +56,13 @@ header .soon { font-size: 15px; margin-left: clamp(24px, 4vw, 60px); white-space
 .count { padding-right: var(--gut); display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .count canvas { width: clamp(150px, 21vw, 320px); height: clamp(76px, 10.4vw, 160px); }
 .count b { font-size: clamp(16px, 1.6vw, 22px); }
-.field { grid-column: 1 / -1; position: relative; min-height: 380px; margin-top: 4px; pointer-events: none; }
+.field { grid-column: 1 / -1; position: relative; min-height: 340px; margin-top: 4px; pointer-events: none; }
 .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tap { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 14px 22px; padding: 14px var(--gut) 0; }
 .tap b { font-weight: 600; }
 #grades { display: flex; gap: 8px; }
-#grades button { width: 56px; height: 56px; border-radius: 50%; background: var(--tile); font-weight: 600; transition: transform .15s; }
+#grades button { width: 56px; height: 56px; border-radius: 50%; background: var(--tile); font-weight: 600; line-height: 1; display: grid; align-content: center; justify-items: center; gap: 4px; padding-top: 5px; transition: transform .15s, background .2s; }
+#grades canvas { width: 28px; height: 8px; }
 #grades button:hover { transform: translateY(-3px); }
 #grades button:active { transform: scale(.92); }
 #grades button.on { background: var(--ink); color: var(--page); }
@@ -70,7 +71,7 @@ header .soon { font-size: 15px; margin-left: clamp(24px, 4vw, 60px); white-space
 .split { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(40px, 8vw, 130px); align-items: center; max-width: 1440px; margin-inline: auto; }
 /* iPhone Duo: the right half lies still, the left one is a lid with the outer screen on its back. --k runs from 0, closed, to 1, open. */
 #duo { text-align: center; text-wrap: balance; overflow: clip; }
-#fold { --k: 1; display: block; position: relative; width: min(100%, 1060px); aspect-ratio: 3093 / 2247; margin: clamp(56px, 7vw, 96px) auto 0; perspective: 2400px; background: none; border-radius: 40px; }
+#fold { --k: 1; display: block; position: relative; width: min(100%, 1060px); aspect-ratio: 3093 / 2247; margin: clamp(32px, 4vw, 56px) auto 0; perspective: 2400px; background: none; border-radius: 40px; }
 #fold span { display: block; position: absolute; }
 #fold .body { inset: 0; transform-style: preserve-3d; transform: translateX(calc((var(--k) - 1) * 25%)); }
 #fold .half { left: 50%; top: 0; width: 50%; height: 100%; overflow: hidden; }
@@ -89,6 +90,7 @@ header .soon { font-size: 15px; margin-left: clamp(24px, 4vw, 60px); white-space
 #fold .out::before { content: ""; position: absolute; inset: 2.6% 3.75% 2.75% 0; border-radius: 4% 16.5% 16.5% 4% / 2.8% 11.6% 11.6% 2.8%; background: #050506; box-shadow: inset 0 0 0 2px #35435c, inset 0 0 0 4px #10141c; }
 #fold .out::after { inset: 2.6% 3.75% 2.75% 0; border-radius: 4% 16.5% 16.5% 4% / 2.8% 11.6% 11.6% 2.8%; }
 #fold .cover { left: 4%; top: 5.34%; width: 88.24%; height: 89.32%; border-radius: 3.4% 13% 13% 3.4% / 2.3% 8.8% 8.8% 2.3%; overflow: hidden; background: var(--page); }
+#log { max-width: none; }
 .phones { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.6vw, 40px); }
 .phones .low { margin-top: 18%; margin-bottom: -4%; }
 /* A heading over something wide: words on the left, the rest of them on the right */
@@ -96,6 +98,7 @@ header .soon { font-size: 15px; margin-left: clamp(24px, 4vw, 60px); white-space
   .say.wide { display: grid; grid-template-columns: 1.15fr .85fr; column-gap: clamp(40px, 8vw, 130px); align-items: end; }
   .say.wide .link { grid-column: 1 / -1; }
   .say.wide p { margin: 0 0 6px; }
+  .say.wide p + p { margin-top: 16px; }
 }
 dl { margin-top: 34px; }
 dt { font-weight: 600; font-size: 19px; display: flex; align-items: center; gap: 10px; }
@@ -140,8 +143,8 @@ dd { margin: 2px 0 20px; color: var(--soft); max-width: 30em; }
 #collection .say { max-width: 1440px; margin: auto; }
 #rope { width: 100%; height: 290px; }
 #collection { padding-top: 20px; }
-#shelf { max-width: 1440px; margin: clamp(36px, 5vw, 72px) auto 0; display: flex; gap: clamp(18px, 3.4vw, 56px); align-items: flex-start; }
-#shelf > div { flex: 1; display: grid; gap: clamp(34px, 4vw, 60px); }
+#shelf { max-width: 1440px; margin: clamp(36px, 5vw, 72px) auto 0; display: flex; gap: clamp(18px, 3.4vw, 56px); }
+#shelf > div { flex: 1; display: grid; align-content: space-between; gap: clamp(34px, 4vw, 60px); }
 #shelf > div:nth-child(even) { padding-top: 46px; }
 .thing { text-align: center; }
 .thing .pic { position: relative; display: grid; place-items: center; }
@@ -172,7 +175,7 @@ dt canvas { width: 30px; height: 30px; flex: none; }
 
 /* cards to share: three in a hand, the one in front straight */
 #share > * { max-width: 1440px; margin-inline: auto; }
-.fans { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); margin-top: clamp(50px, 7vw, 104px); text-align: center; }
+.fans { display: grid; grid-template-columns: 1fr minmax(0, clamp(210px, 23vw, 330px)) 1fr; gap: clamp(16px, 2.6vw, 40px); align-items: center; margin-top: clamp(44px, 5vw, 76px); text-align: center; }
 .fan { position: relative; aspect-ratio: 1 / .86; margin-bottom: 22px; }
 .fan button { position: absolute; left: 25%; top: 3%; width: 50%; aspect-ratio: 300 / 480; border-radius: 8% / 5%; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px light-dark(#0000000f, #fff2), 0 10px 30px light-dark(#0000001f, #000); transition: transform .5s cubic-bezier(.2, .9, .25, 1.08); }
 .fan img { width: 100%; height: 100%; }
@@ -183,7 +186,7 @@ dt canvas { width: 30px; height: 30px; flex: none; }
 .fan [data-at="1"]:hover { transform: translate(-50%, 1%) rotate(-7deg) scale(.9); }
 .fan [data-at="2"]:hover { transform: translate(50%, 1%) rotate(7deg) scale(.9); }
 .fans p { margin-inline: auto; }
-.sent .phone { max-width: 360px; justify-self: center; }
+.fans .phone { justify-self: center; }
 
 /* planned: Apple Health, and an assistant to ask */
 #more > * { max-width: 1440px; margin-inline: auto; }
@@ -194,7 +197,8 @@ dt canvas { width: 30px; height: 30px; flex: none; }
 .app img { width: 100%; height: 100%; }
 #more .say p b { color: var(--ink); font-weight: 600; }
 #months em { font-style: normal; }
-.flow { display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: start; margin-top: 56px; }
+.health { display: grid; grid-template-columns: 1.1fr .9fr; column-gap: clamp(40px, 7vw, 112px); align-items: end; }
+.health .workout { justify-self: center; width: min(100%, 380px); }
 /* Health's side, plain like the assistant's below */
 .workout { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.35; border: 1px solid light-dark(#0002, #fff3); border-radius: 28px; padding: 22px 24px 12px; margin: 0; display: block; }
 .workout div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid light-dark(#0001, #fff2); }
@@ -202,7 +206,7 @@ dt canvas { width: 30px; height: 30px; flex: none; }
 .workout .kind b { display: block; font-size: 18px; font-weight: 600; color: var(--ink); }
 .workout dt { font-weight: 400; font-size: 16px; color: var(--soft); margin: 0; }
 .workout dd { color: var(--ink); font-size: 16px; margin: 0; white-space: nowrap; }
-#checkin { width: 100%; height: clamp(300px, 30vw, 400px); }
+#checkin { grid-column: 1 / -1; width: 100%; height: clamp(320px, 27vw, 380px); }
 .ai { grid-template-columns: .8fr 1.2fr; margin-top: clamp(90px, 11vw, 170px); }
 /* The assistant's side: its own plain look, nothing of BOLD's but the tag */
 .chat { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -237,7 +241,7 @@ footer details, footer small { flex-basis: 100%; }
 footer small { font-size: 13px; }
 footer details p { max-width: 60em; margin-top: 8px; }
 
-@media (max-width: 1000px) { .wide-only { display: none; } .trio { grid-template-columns: 1fr 1fr; } .way { grid-column: 1 / -1; justify-self: center; max-width: 520px; } }
+@media (max-width: 1000px) { .trio { grid-template-columns: 1fr 1fr; } .way { grid-column: 1 / -1; justify-self: center; max-width: 520px; } }
 @media (max-width: 760px) {
   body { font-size: 17px; }
   nav { display: none; }
@@ -247,12 +251,15 @@ footer details p { max-width: 60em; margin-top: 8px; }
   .count { flex-direction: row; align-items: flex-end; padding: 26px var(--gut) 0; gap: 12px; }
   .count canvas { width: 112px; height: 58px; }
   .field { min-height: 320px; margin-top: 0; }
-  .tap { justify-content: flex-start; }
+  .tap { justify-content: space-between; }
+  #grades { order: 1; }
   #grades { width: 100%; justify-content: space-between; gap: 4px; }
   #grades button { width: 45px; height: 45px; font-size: 16px; }
   .split, .night .in, .trio { grid-template-columns: minmax(0, 1fr); }
   .split .say { order: -1; }
-  .fans, .flow, .ai { grid-template-columns: minmax(0, 1fr); }
+  .fans, .health, .ai { grid-template-columns: minmax(0, 1fr); }
+  .fans .phone { order: -1; max-width: 300px; }
+  .health .workout { width: 100%; margin-top: 36px; }
   .fans { gap: 48px; }
   #checkin { height: 270px; }
   .link .icon { --side: 56px; }
@@ -273,6 +280,8 @@ footer details p { max-width: 60em; margin-top: 8px; }
   .name { font-size: 15px; } .thing small { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (max-width: 1000px) { .wide-only { display: none; } .fans h3 { font-size: 20px; } .link .icon { --side: 52px; } .app { width: 52px; height: 52px; } .link .cord { width: 36px; } }
+@media (min-width: 761px) and (max-width: 1000px) { #log { grid-template-columns: 1fr 1fr; } }
 
 /* privacy and terms */
 .paper header { position: static; }
