@@ -1,29 +1,23 @@
 # BOLD
 
-> BOLD is an iPhone app for boulderers. Take one photo of a boulder problem at the wall: BOLD finds the holds, rebuilds the route in 3D, lets you draw the beta on it, and keeps every send. It is coming to iPhone and is not on the App Store yet.
+> BOLD is a climbing diary for iPhone. Tap the grades you climbed today, watch your days, months and grades add up, and keep your gyms, shoes, gear and routes in one place. It is coming to iPhone and is not on the App Store yet.
 
 ## What it does
 
-- Your own wall of every route: a library of the problems you have climbed, kept after the gym resets them.
-- One photo to a 3D route: tap one hold and BOLD finds the others in its colour on the phone. Fix the outlines with a finger (paint, cut, erase, move points), set the top, floor, height and wall angle, and the route is built in 3D.
-- Draw the beta on the wall: draw moves and notes on the 3D wall; they stay in place as you turn it.
-- Sends and sessions: log attempts and sends, and share a SENT! card.
-- Your year: routes by month and by grade, your hardest send, the grades in your own colours (V or Font).
-- iPhone Duo: the app is already made for iPhone Duo, with the month and the wall side by side when it is open.
-- Ask your own AI (planned): connect BOLD once to the assistant you already use, read only, and ask it about your climbing.
-
-## Who it is for
-
-- Collectors who want to keep every problem before it is reset.
-- Grade chasers who want to see each send as a step to the next grade.
-- People learning route setting, who study how a good problem is built, hold by hold.
+- Logging: tap a grade once for each climb. That is the whole form. A gym, the time and a few lines can be added, and any earlier day can be filled in later. V or Font scale, with a crayon colour for each grade.
+- Stats: the year by month, by day and by grade, and the hardest send so far, drawn in crayon.
+- Collection: gyms, shoes, gear and outdoor spots from the person's own photos. BOLD cuts the thing out on the phone.
+- Studying a route (second to the diary): from one photo, the person's own Mac builds the wall in 3D. The holds stay flat pieces of the photo, and only the route keeps its colour. Lines show each session, with a cross where it ended and a star for the send.
+- Sharing: a card for a send, and one for the month.
+- iPhone Duo: made for the open and the closed screen.
+- Planned, not in the app yet: checking a day in from an Apple Watch workout through Apple Health; connecting an AI assistant the person already uses, which can read the diary but not change it.
 
 ## Privacy
 
-No account and no sign-in. No analytics, tracking or ads. Routes, photos, drawings and notes stay on the phone; they leave it only when the person shares or exports them.
+No account and no sign-in. No analytics, tracking or ads. The diary lives on the phone; something leaves it only when the person shares or exports it, or pairs their own Mac to build walls.
 
 ## Pages
 
-- [Home](https://bold.gochris.work/): the app, section by section, with screenshots
+- [Home](https://bold.gochris.work/): the app, section by section, with a chart to try
 - [Privacy Policy](https://bold.gochris.work/privacy.html) (draft)
 - [Terms of Use](https://bold.gochris.work/terms.html) (draft)
